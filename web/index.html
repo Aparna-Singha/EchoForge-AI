@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>EchoForge AI — Voice Conversation Studio</title>
+  <link rel="stylesheet" href="/assets/styles.css?v=072" />
+  <script defer src="/assets/stream-contract.js?v=083"></script>
+  <script defer src="/assets/app.js?v=083a"></script>
+  <script defer src="/assets/voice-session.js?v=072"></script>
+<script defer src="/assets/quality-studio.js?v=082"></script></head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">◉</div><div><strong>EchoForge<span>AI</span></strong><small>Local voice intelligence</small></div></div>
+    <div class="section-label">WORKSPACES</div>
+    <nav aria-label="Assistant modes" class="mode-menu">
+      <button class="mode active" data-mode="personal" type="button"><span class="mode-icon">✦</span><span><strong>Personal</strong><small>Your everyday AI companion</small></span></button>
+      <button class="mode" data-mode="accessible" type="button"><span class="mode-icon">◈</span><span><strong>Easy Access</strong><small>Simple, accessible guidance</small></span></button>
+      <button class="mode" data-mode="business" type="button"><span class="mode-icon">♧</span><span><strong>Business Voice</strong><small>Customer support simulator</small></span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-card"><div class="local-dot"></div><div><strong>Local-first</strong><small>No paid AI API required</small></div></div>
+      <p>Build phase <span>0.8.3a / Acceptance diagnostics</span></p>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <div><span class="eyebrow">ECHOFORGE / STUDIO</span><h1 id="mode-title">Your voice. Your assistant.</h1></div>
+      <div class="top-actions"><span id="brain-pill" class="pill warning">Checking engine…</span><button id="setup-btn" class="ghost-btn" type="button">Setup guide ↗</button></div>
+    </header>
+    <div id="banner" class="banner" role="status" aria-live="polite">Choose a mode and start a conversation. Demo responses are explicitly labeled.</div>
+    <div class="content-grid">
+      <section class="conversation-card" aria-label="Assistant conversation">
+        <div class="card-header"><div><h2 id="chat-heading">Personal conversation</h2><p id="chat-subtitle">Ask, explore, and communicate in your language.</p></div><span id="mode-badge" class="small-pill">PERSONAL</span></div>
+        <div class="controls-row"><label class="control">Language <select id="language"><option value="en">English</option><option value="hi">हिन्दी — Hindi</option><option value="bn">বাংলা — Bengali</option></select></label><label class="control">Voice <select id="voice-select"><option value="">No voice selected</option></select></label></div>
+        <p id="language-note" class="hint" style="margin:0 24px 6px;">Languages without installed TTS models support best-effort text chat only.</p>
+        <div class="conversation-bar" aria-label="Voice conversation controls">
+          <button id="conversation-toggle" type="button" class="conversation-start" aria-pressed="false">🎙 Start voice conversation</button>
+          <button id="interrupt-turn" type="button" class="conversation-secondary" disabled>Interrupt &amp; talk</button>
+          <button id="stop-audio" type="button" class="conversation-secondary">■ Stop audio</button>
+          <span id="conversation-status" role="status" aria-live="polite">Voice conversation off</span>
+        </div>
+        <div class="conversation-options">
+          <label><input type="checkbox" id="auto-barge" checked /> Stop EchoForge automatically when I speak <span>(headphones recommended)</span></label>
+          <label>Interruption sensitivity: <select id="barge-sensitivity" aria-label="Interruption sensitivity"><option value="sensitive">Sensitive (quiet mic)</option><option value="balanced" selected>Balanced</option><option value="cautious">Cautious (noisy room)</option></select></label>
+          <label>Send after silence: <select id="end-silence" aria-label="Silence before sending voice"><option value="3000">3 seconds</option><option value="3500" selected>3.5 seconds</option><option value="4000">4 seconds</option></select></label>
+          <label><input type="checkbox" id="smooth-volume" checked /> Smooth AI speaking volume</label>
+          <label><input type="checkbox" id="natural-pauses" checked /> Natural punctuation pauses</label>
+          <label>Recognize speech: <select id="input-language"><option value="auto">Auto-detect</option><option value="selected">Selected conversation language</option></select></label>
+          <small id="barge-monitor" class="barge-meter" aria-live="off">Interruption monitor inactive</small>
+        </div>
+        <div id="latency-metrics" class="latency-metrics" aria-live="polite">Latency measurements appear here after a request.</div>
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Messages"><div class="empty-chat"><div class="empty-symbol">✳</div><h3>Ready when you are.</h3><p>Type a message, or use the microphone once local transcription is installed.</p><div class="prompt-chips"><button type="button" data-prompt="Help me plan my study schedule">Plan my day</button><button type="button" data-prompt="Explain AI in simple words">Explain AI</button></div></div></div>
+        <form id="chat-form" class="composer"><button id="mic-btn" type="button" class="icon-btn" title="Record microphone" aria-label="Record microphone">🎙</button><input id="message" autocomplete="off" placeholder="Ask me anything…" maxlength="3000" aria-label="Message" required/><button id="send-btn" type="submit" class="send-btn">Send <span>↗</span></button></form>
+        <div class="chat-foot"><span id="mic-status">Microphone idle</span><label><input type="checkbox" id="auto-speak" /> Speak replies with my voice</label></div>
+      </section>
+      <aside class="right-panel">
+        <section class="tool-card" aria-label="Voice enrollment">
+          <div class="tool-heading"><span class="tool-icon">◎</span><div><h2>Voice studio</h2><p>Save a permissioned voice reference</p></div></div>
+          <div class="info-strip">Recommended: 15–30 sec of clear, varied speech · 8–90 sec accepted · No training required</div>
+          <div class="voice-tip">Record your normal speaking voice, with a few different sounds and a question. <strong>Longer is not always better.</strong> Your written transcript must match the recording exactly. Your current voice profile stays unchanged.
+            <details><summary>Optional read-aloud example</summary><p>Hello, I am recording my natural voice for EchoForge. Today I'm feeling curious and relaxed. I enjoy bright mornings, peaceful evenings, and sharing interesting stories. Can you hear how my voice changes when I ask a question? Sometimes I talk softly, and sometimes I get excited. This is how I usually speak with my friends.</p></details>
+          </div>
+          <label class="field-label" for="voice-name">Voice name</label><input id="voice-name" placeholder="e.g. My own voice" maxlength="70" />
+          <label class="field-label" for="reference-text">Exact words spoken in reference audio</label><textarea id="reference-text" rows="2" placeholder="Enter the transcript of your reference recording…" maxlength="1000"></textarea>
+          <div class="upload-options"><button id="record-voice" type="button" class="outline-btn">● Record sample</button><label class="upload-label">Upload sample<input id="voice-file" type="file" accept="audio/*" hidden /></label></div>
+          <audio id="voice-preview" controls hidden></audio>
+          <small id="voice-file-label" class="hint">No sample selected</small>
+          <label class="consent-check"><input id="voice-consent" type="checkbox" /><span>I am the speaker or I have their explicit permission to create and use this voice profile.</span></label>
+          <button id="save-voice" type="button" class="primary-btn">Save voice profile</button>
+          <div class="voice-divider"></div>
+          <div class="row-between"><h3>Saved voices</h3><button id="refresh-voices" type="button" class="text-btn">Refresh</button></div>
+          <div id="voice-library" class="voice-library"><p class="hint">No voices saved yet.</p></div>
+<div class="voice-divider"></div><form id="hq-form"><h3>Speech export</h3>
+<label class="field-label" for="hq-mode">Quality</label><select id="hq-mode"><option value="fast">Fast — 0.6B (live conversation)</option><option value="hq">High Quality — 1.7B (slower WAV export)</option></select>
+<p class="hint">Fast remains the live conversation default. HQ is a separate English export.</p>
+<fieldset id="hq-fields" hidden style="border:0;padding:0;margin:0">
+<label class="field-label" for="hq-voice">Saved voice</label><select id="hq-voice" required></select><button type="button" id="hq-refresh" class="text-btn">Refresh voices</button>
+<label class="field-label" for="hq-language">Output language</label><select id="hq-language"><option value="en">English</option></select>
+<label class="field-label" for="hq-text">Text to speak</label><textarea id="hq-text" rows="4" maxlength="152" required placeholder="Enter a short English sentence…"></textarea>
+<p class="hint">End voice conversations first. Stop the fast TTS terminal (8765) and unload Ollama models manually. Keep this main server running. Do not restart fast TTS until HQ finishes. Loading can take a minute or longer. No immediate cancellation.</p>
+<div class="info-strip"><strong>GPU readiness</strong><p id="hq-preflight" role="status" aria-live="polite">Check resources before generating.</p><button id="hq-check" type="button" class="outline-btn">Refresh readiness</button></div>
+<details class="hint"><summary>Safe switching instructions (PowerShell)</summary><ol><li>End voice conversations in every tab. Nothing is stopped automatically.</li><li>If fast TTS is running, press Ctrl+C in its terminal. Keep the main server open.</li><li>Run <code>ollama ps</code>. For a model you recognize and know is idle, run <code>ollama stop &lt;exact-model-name&gt;</code>. Do not stop another application's workload; wait instead.</li><li>Refresh readiness, then generate. Do not launch other GPU work until HQ finishes.</li></ol><p>Return to Fast after HQ finishes. If port 8765 is already running, do not restart it. Otherwise run:</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Set-Location C:\Users\aparn\EchoForge\echoforge-starter
+&amp; ..\fast-tts-env\Scripts\python.exe -m echoforge.fast_tts_server</pre><p>Fast remains the live conversation default. Ollama loads normally when conversation resumes.</p></details>
+<button id="hq-generate" class="primary-btn" type="submit">Generate High-Quality Audio</button></fieldset>
+<p id="hq-status" class="hint" role="status" aria-live="polite">Use the conversation controls for Fast mode.</p>
+<audio id="hq-audio" controls hidden aria-label="Generated high-quality audio"></audio><a id="hq-download" class="outline-btn" hidden>Download WAV</a></form>
+<style>#hq-form select{width:100%;background:#1a2741;color:#f3f5ff;border:1px solid #374563;padding:10px;border-radius:9px}#hq-download:not([hidden]){display:block;margin-top:12px}</style>
+
+        </section>
+        <section class="tool-card business-card" id="business-tools" hidden>
+          <div class="tool-heading"><span class="tool-icon">☏</span><div><h2>Business call lab</h2><p>No real phone calls are placed</p></div></div>
+          <label class="field-label" for="knowledge">Business FAQ / knowledge</label>
+          <textarea id="knowledge" rows="4" placeholder="Example: Store hours are 10 AM–7 PM. Delivery is available in Kolkata."></textarea>
+          <label class="field-label" for="customer-message">Customer's question</label>
+          <textarea id="customer-message" rows="2" placeholder="When is my order arriving?"></textarea>
+          <label class="consent-check"><input id="call-consent" type="checkbox" /><span>Confirm this is a test interaction or the customer has opted in.</span></label>
+          <button id="simulate-call" class="primary-btn" type="button">▶ Simulate AI call</button>
+          <div id="call-result" class="call-result" hidden></div>
+        </section>
+      </aside>
+    </div>
+    <footer>EchoForge AI • Self-hosted development build • Voice use requires permission • AI callers must disclose AI identity</footer>
+  </main>
+</div>
+<dialog id="setup-modal"><div class="modal"><div class="row-between"><h2>Run real local AI</h2><button id="close-modal" class="text-btn" type="button">Close ✕</button></div><p>By default, this project uses a clearly labeled demo brain. Connect local Ollama to enable intelligent responses without a paid API.</p><pre>ollama pull qwen2.5:3b
+# In .env:
+ECHO_LLM_BACKEND=ollama</pre><p>The existing Qwen3-TTS Base model supports ten documented voice-cloning languages; the existing Volt-TTS preview handles 25 Indian-language targets. Other worldwide languages are text-only. No new models are required by v0.4. v0.7 can connect an isolated accelerated Qwen service; a full live-call experience and 1-second latency are not guaranteed. The app is not a production telephone dialer.</p></div></dialog>
+</body>
+</html>

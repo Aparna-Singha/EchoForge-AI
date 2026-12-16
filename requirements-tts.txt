@@ -1,0 +1,8 @@
+-r requirements-speech.txt
+# The following install can be very large and GPU/OS-specific.
+# Install PyTorch with CUDA support first, following https://pytorch.org/get-started/locally/
+qwen-tts
+transformers
+numpy
+soundfile
+# IndicF5 requires its project dependencies; see docs/MODELS.md.

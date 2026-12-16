@@ -1,0 +1,17 @@
+.env
+local_data/
+__pycache__/
+.pytest_cache/
+.venv/
+*.py[cod]
+
+.env.*
+!.env.example
+backups/
+*.backup
+*.bak
+*.wav
+*.webm
+*.mp3
+*.safetensors
+*.pt
